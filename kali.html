@@ -3,35 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Games</title>
+<title>Petazah Games</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none}
-body{height:100vh;background:#0f0f1a;font-family:'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;color:#fff;overflow:hidden}
-#header{padding:14px 18px;background:linear-gradient(90deg,#7c3aed,#2563eb);display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 20px rgba(0,0,0,.4)}
-#header h1{font-size:20px;font-weight:700;letter-spacing:0.5px}
-#header span{font-size:12px;opacity:.85}
-#desktop{flex:1;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,100px);grid-auto-rows:110px;gap:12px;align-content:start;overflow-y:auto;background:#0f0f1a}
-.sc{width:100px;text-align:center;cursor:pointer;padding:8px 4px;border-radius:14px;transition:all .18s;background:rgba(255,255,255,.03)}
-.sc:hover{background:rgba(255,255,255,.1);transform:translateY(-4px);box-shadow:0 8px 25px rgba(0,0,0,.4)}
-.ic{width:56px;height:56px;margin:0 auto 8px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.lb{font-size:12px;font-weight:500;color:#e2e8f0;line-height:1.2}
-#bar{height:48px;background:#1a1a2e;border-top:1px solid #2d2d44;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
-#startBtn{height:34px;padding:0 16px;background:linear-gradient(135deg,#7c3aed,#2563eb);border:none;border-radius:8px;color:#fff;font-weight:600;font-size:13px;cursor:pointer}
+body{height:100vh;background:#0b0b14;font-family:'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;color:#fff;overflow:hidden}
+#header{padding:12px 16px;background:linear-gradient(90deg,#7c3aed,#2563eb,#0ea5e9);display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+#header h1{font-size:18px;font-weight:700;white-space:nowrap}
+#search{flex:1;max-width:280px;padding:8px 14px;border-radius:20px;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:13px;outline:none}
+#search::placeholder{color:rgba(255,255,255,.6)}
+#cats{display:flex;gap:6px;padding:10px 14px;background:#12121f;overflow-x:auto;border-bottom:1px solid #1e1e2e}
+.cat{padding:6px 14px;border-radius:20px;background:#1e1e2e;color:#94a3b8;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;border:1px solid transparent;transition:.15s}
+.cat:hover,.cat.active{background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border-color:transparent}
+#desktop{flex:1;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,100px);grid-auto-rows:108px;gap:10px;align-content:start;overflow-y:auto}
+.sc{width:100px;text-align:center;cursor:pointer;padding:8px 4px;border-radius:14px;transition:all .15s;background:rgba(255,255,255,.03)}
+.sc:hover{background:rgba(255,255,255,.1);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.sc.hide{display:none}
+.ic{width:54px;height:54px;margin:0 auto 7px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;box-shadow:0 5px 14px rgba(0,0,0,.3)}
+.lb{font-size:11px;font-weight:500;color:#e2e8f0;line-height:1.2}
+#bar{height:46px;background:#12121f;border-top:1px solid #1e1e2e;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+#startBtn{height:32px;padding:0 14px;background:linear-gradient(135deg,#7c3aed,#2563eb);border:none;border-radius:8px;color:#fff;font-weight:600;font-size:13px;cursor:pointer}
 #startBtn:hover{filter:brightness(1.15)}
 #clock{font-size:13px;color:#94a3b8}
-#status{position:absolute;bottom:60px;left:16px;background:#000;color:#4ade80;padding:8px 14px;font-size:12px;font-family:Consolas,monospace;border-radius:8px;display:none;z-index:999}
-#menu{position:absolute;bottom:56px;left:12px;width:280px;background:#1a1a2e;border:1px solid #2d2d44;border-radius:12px;display:none;flex-direction:column;z-index:200;max-height:70vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.5)}
-.mi{padding:10px 14px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:10px;color:#e2e8f0}
-.mi:hover{background:rgba(124,58,237,.2)}
-.mi i{width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
-.divider{height:1px;background:#2d2d44;margin:4px 0}
-#credit{position:absolute;bottom:58px;right:16px;font-size:11px;color:rgba(255,255,255,.35)}
+#status{position:absolute;bottom:58px;left:14px;background:#000;color:#4ade80;padding:8px 12px;font-size:12px;font-family:Consolas,monospace;border-radius:8px;display:none;z-index:999}
+#menu{position:absolute;bottom:52px;left:10px;width:270px;background:#12121f;border:1px solid #1e1e2e;border-radius:12px;display:none;flex-direction:column;z-index:200;max-height:65vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.mi{padding:9px 14px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:10px;color:#e2e8f0}
+.mi:hover{background:rgba(124,58,237,.25)}
+.mi i{width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff}
+.divider{height:1px;background:#1e1e2e;margin:4px 0}
+#credit{position:absolute;bottom:54px;right:14px;font-size:11px;color:rgba(255,255,255,.3)}
 </style>
 </head>
 <body>
 <div id="header">
   <h1>Petazah Games</h1>
-  <span>hecho por Eduar</span>
+  <input id="search" type="text" placeholder="Buscar juego..." autocomplete="off">
+  <span style="font-size:12px;opacity:.8">Eduar</span>
+</div>
+<div id="cats">
+  <div class="cat active" data-cat="all">Todos</div>
+  <div class="cat" data-cat="action">Accion</div>
+  <div class="cat" data-cat="racing">Carreras</div>
+  <div class="cat" data-cat="popular">Popular</div>
+  <div class="cat" data-cat="retro">Retro</div>
+  <div class="cat" data-cat="other">Otros</div>
 </div>
 <div id="desktop"></div>
 <div id="status">Cargando...</div>
@@ -46,115 +60,149 @@ body{height:100vh;background:#0f0f1a;font-family:'Segoe UI',system-ui,sans-serif
 const ventanasAbiertas = [];
 
 const juegos = [
-  {id:'cl2doom',n:'Doom',c:'#ef4444',l:'DM'},
-  {id:'cl3dpinballspacecadet',n:'3D Pinball',c:'#14b8a6',l:'PB'},
-  {id:'cl3dash',n:'3Dash',c:'#22c55e',l:'3D'},
-  {id:'clEaglercraft-Beta-1.3-Offline',n:'Eaglercraft',c:'#16a34a',l:'EC'},
-  {id:'motox3m',n:'Moto X3M',c:'#f97316',l:'MX'},
-  {id:'motox3m2',n:'Moto X3M 2',c:'#ea580c',l:'M2'},
-  {id:'motox3mpoolparty',n:'Moto Pool',c:'#06b6d4',l:'MP'},
-  {id:'hillclimbracinglite',n:'Hill Climb',c:'#3b82f6',l:'HC'},
-  {id:'awesometanks2',n:'Awesome Tanks',c:'#64748b',l:'AT'},
-  {id:'cl2Dshooting',n:'2D Shooting',c:'#8b5cf6',l:'2DS'},
-  {id:'cl10bullets',n:'10 Bullets',c:'#ef4444',l:'10B'},
-  {id:'cl1morebullets',n:'More Bullets',c:'#ec4899',l:'MB'},
-  {id:'cl100RoomsofEnemies',n:'100 Rooms',c:'#6366f1',l:'100R'},
-  {id:'cl12minibattles',n:'12 Battles',c:'#f97316',l:'12'},
-  {id:'cl13bones',n:'13 Bones',c:'#a855f7',l:'13'},
-  {id:'baconmaydie',n:'Bacon May Die',c:'#f97316',l:'BM'},
-  {id:'earntodie2',n:'Earn to Die 2',c:'#ef4444',l:'ED'},
-  {id:'blumgiracers',n:'Blumgi Racers',c:'#06b6d4',l:'BR'},
-  {id:'blumgirocket',n:'Blumgi Rocket',c:'#0ea5e9',l:'BK'},
-  {id:'carkingarena',n:'Car King',c:'#f97316',l:'CK'},
-  {id:'crazycars',n:'Crazy Cars',c:'#f59e0b',l:'CC'},
-  {id:'eggycar',n:'Eggy Car',c:'#eab308',l:'EG'},
-  {id:'freerider3',n:'Free Rider 3',c:'#84cc16',l:'FR'},
-  {id:'hanger2',n:'Hanger 2',c:'#64748b',l:'HG'},
-  {id:'johnnytrigger',n:'Johnny Trigger',c:'#ec4899',l:'JT'},
-  {id:'stickarchersbattle',n:'Stick Archers',c:'#f97316',l:'SA'},
-  {id:'stickfighter',n:'Stick Fighter',c:'#ef4444',l:'SF'},
-  {id:'stickmerge',n:'Stick Merge',c:'#f43f5e',l:'SM'},
-  {id:'superliquidsoccer',n:'Liquid Soccer',c:'#14b8a6',l:'LS'},
-  {id:'tabletennisworldtour',n:'Table Tennis',c:'#3b82f6',l:'TT'},
-  {id:'territorialio',n:'Territorial.io',c:'#8b5cf6',l:'TO'},
-  {id:'thisistheonlylevel',n:'Only Level',c:'#a855f7',l:'OL'},
-  {id:'blockysnakes',n:'Blocky Snakes',c:'#22c55e',l:'BS'},
-  {id:'bubbleshooter',n:'Bubble Shooter',c:'#0ea5e9',l:'BU'},
-  {id:'capybaraclicker',n:'Capybara',c:'#a16207',l:'CP'},
-  {id:'choppyorc',n:'Choppy Orc',c:'#ef4444',l:'CO'},
-  {id:'clashofvikings',n:'Clash Vikings',c:'#6366f1',l:'CV'},
-  {id:'fancypantsadventure',n:'Fancy Pants',c:'#ec4899',l:'FP'},
-  {id:'googlebaseball',n:'Google Baseball',c:'#3b82f6',l:'GB'},
-  {id:'speedstars',n:'Speed Stars',c:'#f59e0b',l:'SS'},
-  {id:'geometrydash',n:'Geometry Dash',c:'#22c55e',l:'GD'},
-  {id:'amongus',n:'Among Us',c:'#ef4444',l:'AU'},
-  {id:'angrybirds',n:'Angry Birds',c:'#f87171',l:'AB'},
-  {id:'fruitninja',n:'Fruit Ninja',c:'#4ade80',l:'FN'},
-  {id:'fireboyandwatergirl2',n:'Fireboy 2',c:'#fb923c',l:'F2'},
-  {id:'fireboyandwatergirl3',n:'Fireboy 3',c:'#f97316',l:'F3'},
-  {id:'candycrush',n:'Candy Crush',c:'#ec4899',l:'CC'},
-  {id:'basketbros',n:'Basket Bros',c:'#f59e0b',l:'BB'},
-  {id:'basketballstars',n:'Basket Stars',c:'#f97316',l:'BS'},
-  {id:'basketrandom',n:'Basket Random',c:'#ea580c',l:'BR'},
-  {id:'clADOFAI',n:'ADOFAI',c:'#d946ef',l:'ADF'},
-  {id:'cl2048',n:'2048',c:'#f59e0b',l:'48'},
-  {id:'cl8ballpool',n:'8 Ball Pool',c:'#22c55e',l:'8B'},
-  {id:'clBTD1',n:'Bloons TD',c:'#a8a29e',l:'BTD'},
-  {id:'badpiggies',n:'Bad Piggies',c:'#84cc16',l:'BP'},
-  {id:'dadish2',n:'Dadish 2',c:'#22c55e',l:'D2'},
-  {id:'dadish3',n:'Dadish 3',c:'#16a34a',l:'D3'},
-  {id:'cl100in1nes',n:'100 NES',c:'#38bdf8',l:'100'},
-  {id:'cl64in1nes',n:'64 NES',c:'#0ea5e9',l:'64'},
-  {id:'cl90in1nes',n:'90 NES',c:'#0284c7',l:'90'},
-  {id:'cl1942nes',n:'1942',c:'#3b82f6',l:'42'},
-  {id:'clFFsonic1',n:'Sonic 1',c:'#3b82f6',l:'S1'},
-  {id:'clFFsonic2',n:'Sonic 2',c:'#2563eb',l:'S2'},
-  {id:'clFFsonic3',n:'Sonic 3',c:'#1d4ed8',l:'S3'},
-  {id:'ducklife',n:'Duck Life',c:'#2dd4bf',l:'DL'},
-  {id:'ducklife4',n:'Duck Life 4',c:'#14b8a6',l:'D4'},
-  {id:'chess',n:'Chess',c:'#60a5fa',l:'CH'},
-  {id:'learntofly',n:'Learn to Fly',c:'#2dd4bf',l:'LF'},
-  {id:'bobtherobber',n:'Bob Robber',c:'#c084fc',l:'BR'},
-  {id:'breakingthebank',n:'Break Bank',c:'#facc15',l:'BK'},
-  {id:'escapingtheprison',n:'Escape Prison',c:'#f472b6',l:'EP'},
-  {id:'badicecream',n:'Bad Ice Cream',c:'#38bdf8',l:'BI'},
-  {id:'badicecream2',n:'Bad Ice 2',c:'#0ea5e9',l:'B2'},
-  {id:'idlebreakout',n:'Idle Breakout',c:'#f59e0b',l:'IB'},
-  {id:'houseofhazards',n:'House Hazards',c:'#94a3b8',l:'HH'},
-  {id:'circloO',n:'CircloO',c:'#818cf8',l:'CO'},
-  {id:'circloO2',n:'CircloO 2',c:'#6366f1',l:'C2'},
-  {id:'cl3pandas',n:'3 Pandas',c:'#f59e0b',l:'3P'},
-  {id:'cl60secondsburgerrun',n:'Burger Run',c:'#f97316',l:'BRG'},
-  {id:'cl8ballclassic',n:'8 Ball Classic',c:'#22c55e',l:'8C'},
-  {id:'cl10minutestildawn',n:'10 Minutes',c:'#a855f7',l:'10M'},
-  {id:'eagleride',n:'Eagle Ride',c:'#14b8a6',l:'ER'},
-  {id:'footballlegends',n:'Football Legends',c:'#22c55e',l:'FL'},
-  {id:'stack',n:'Stack',c:'#6366f1',l:'ST'}
+  // Accion
+  {id:'cl2doom',n:'Doom',c:'#ef4444',l:'DM',cat:'action'},
+  {id:'cl3dpinballspacecadet',n:'3D Pinball',c:'#14b8a6',l:'PB',cat:'action'},
+  {id:'cl3dash',n:'3Dash',c:'#22c55e',l:'3D',cat:'action'},
+  {id:'clEaglercraft-Beta-1.3-Offline',n:'Eaglercraft',c:'#16a34a',l:'EC',cat:'action'},
+  {id:'awesometanks2',n:'Awesome Tanks',c:'#64748b',l:'AT',cat:'action'},
+  {id:'cl2Dshooting',n:'2D Shooting',c:'#8b5cf6',l:'2DS',cat:'action'},
+  {id:'cl10bullets',n:'10 Bullets',c:'#ef4444',l:'10B',cat:'action'},
+  {id:'cl1morebullets',n:'More Bullets',c:'#ec4899',l:'MB',cat:'action'},
+  {id:'cl100RoomsofEnemies',n:'100 Rooms',c:'#6366f1',l:'100R',cat:'action'},
+  {id:'cl12minibattles',n:'12 Battles',c:'#f97316',l:'12',cat:'action'},
+  {id:'cl13bones',n:'13 Bones',c:'#a855f7',l:'13',cat:'action'},
+  {id:'baconmaydie',n:'Bacon May Die',c:'#f97316',l:'BM',cat:'action'},
+  {id:'earntodie2',n:'Earn to Die 2',c:'#ef4444',l:'ED',cat:'action'},
+  {id:'johnnytrigger',n:'Johnny Trigger',c:'#ec4899',l:'JT',cat:'action'},
+  {id:'stickarchersbattle',n:'Stick Archers',c:'#f97316',l:'SA',cat:'action'},
+  {id:'stickfighter',n:'Stick Fighter',c:'#ef4444',l:'SF',cat:'action'},
+  {id:'stickmerge',n:'Stick Merge',c:'#f43f5e',l:'SM',cat:'action'},
+  {id:'choppyorc',n:'Choppy Orc',c:'#ef4444',l:'CO',cat:'action'},
+  {id:'clashofvikings',n:'Clash Vikings',c:'#6366f1',l:'CV',cat:'action'},
+  {id:'hanger2',n:'Hanger 2',c:'#64748b',l:'HG',cat:'action'},
+
+  // Carreras
+  {id:'motox3m',n:'Moto X3M',c:'#f97316',l:'MX',cat:'racing'},
+  {id:'motox3m2',n:'Moto X3M 2',c:'#ea580c',l:'M2',cat:'racing'},
+  {id:'motox3mpoolparty',n:'Moto Pool',c:'#06b6d4',l:'MP',cat:'racing'},
+  {id:'hillclimbracinglite',n:'Hill Climb',c:'#3b82f6',l:'HC',cat:'racing'},
+  {id:'blumgiracers',n:'Blumgi Racers',c:'#06b6d4',l:'BR',cat:'racing'},
+  {id:'blumgirocket',n:'Blumgi Rocket',c:'#0ea5e9',l:'BK',cat:'racing'},
+  {id:'carkingarena',n:'Car King',c:'#f97316',l:'CK',cat:'racing'},
+  {id:'crazycars',n:'Crazy Cars',c:'#f59e0b',l:'CC',cat:'racing'},
+  {id:'eggycar',n:'Eggy Car',c:'#eab308',l:'EG',cat:'racing'},
+  {id:'freerider3',n:'Free Rider 3',c:'#84cc16',l:'FR',cat:'racing'},
+  {id:'speedstars',n:'Speed Stars',c:'#f59e0b',l:'SS',cat:'racing'},
+  {id:'eagleride',n:'Eagle Ride',c:'#14b8a6',l:'ER',cat:'racing'},
+
+  // Popular
+  {id:'geometrydash',n:'Geometry Dash',c:'#22c55e',l:'GD',cat:'popular'},
+  {id:'amongus',n:'Among Us',c:'#ef4444',l:'AU',cat:'popular'},
+  {id:'angrybirds',n:'Angry Birds',c:'#f87171',l:'AB',cat:'popular'},
+  {id:'fruitninja',n:'Fruit Ninja',c:'#4ade80',l:'FN',cat:'popular'},
+  {id:'fireboyandwatergirl2',n:'Fireboy 2',c:'#fb923c',l:'F2',cat:'popular'},
+  {id:'fireboyandwatergirl3',n:'Fireboy 3',c:'#f97316',l:'F3',cat:'popular'},
+  {id:'candycrush',n:'Candy Crush',c:'#ec4899',l:'CC',cat:'popular'},
+  {id:'basketbros',n:'Basket Bros',c:'#f59e0b',l:'BB',cat:'popular'},
+  {id:'basketballstars',n:'Basket Stars',c:'#f97316',l:'BS',cat:'popular'},
+  {id:'basketrandom',n:'Basket Random',c:'#ea580c',l:'BR',cat:'popular'},
+  {id:'clADOFAI',n:'ADOFAI',c:'#d946ef',l:'ADF',cat:'popular'},
+  {id:'cl2048',n:'2048',c:'#f59e0b',l:'48',cat:'popular'},
+  {id:'cl8ballpool',n:'8 Ball Pool',c:'#22c55e',l:'8B',cat:'popular'},
+  {id:'clBTD1',n:'Bloons TD',c:'#a8a29e',l:'BTD',cat:'popular'},
+  {id:'badpiggies',n:'Bad Piggies',c:'#84cc16',l:'BP',cat:'popular'},
+  {id:'dadish2',n:'Dadish 2',c:'#22c55e',l:'D2',cat:'popular'},
+  {id:'dadish3',n:'Dadish 3',c:'#16a34a',l:'D3',cat:'popular'},
+  {id:'superliquidsoccer',n:'Liquid Soccer',c:'#14b8a6',l:'LS',cat:'popular'},
+  {id:'tabletennisworldtour',n:'Table Tennis',c:'#3b82f6',l:'TT',cat:'popular'},
+  {id:'footballlegends',n:'Football Legends',c:'#22c55e',l:'FL',cat:'popular'},
+  {id:'googlebaseball',n:'Google Baseball',c:'#3b82f6',l:'GB',cat:'popular'},
+
+  // Retro
+  {id:'cl100in1nes',n:'100 NES',c:'#38bdf8',l:'100',cat:'retro'},
+  {id:'cl64in1nes',n:'64 NES',c:'#0ea5e9',l:'64',cat:'retro'},
+  {id:'cl90in1nes',n:'90 NES',c:'#0284c7',l:'90',cat:'retro'},
+  {id:'cl1942nes',n:'1942',c:'#3b82f6',l:'42',cat:'retro'},
+  {id:'clFFsonic1',n:'Sonic 1',c:'#3b82f6',l:'S1',cat:'retro'},
+  {id:'clFFsonic2',n:'Sonic 2',c:'#2563eb',l:'S2',cat:'retro'},
+  {id:'clFFsonic3',n:'Sonic 3',c:'#1d4ed8',l:'S3',cat:'retro'},
+
+  // Otros
+  {id:'ducklife',n:'Duck Life',c:'#2dd4bf',l:'DL',cat:'other'},
+  {id:'ducklife4',n:'Duck Life 4',c:'#14b8a6',l:'D4',cat:'other'},
+  {id:'chess',n:'Chess',c:'#60a5fa',l:'CH',cat:'other'},
+  {id:'learntofly',n:'Learn to Fly',c:'#2dd4bf',l:'LF',cat:'other'},
+  {id:'bobtherobber',n:'Bob Robber',c:'#c084fc',l:'BR',cat:'other'},
+  {id:'breakingthebank',n:'Break Bank',c:'#facc15',l:'BK',cat:'other'},
+  {id:'escapingtheprison',n:'Escape Prison',c:'#f472b6',l:'EP',cat:'other'},
+  {id:'badicecream',n:'Bad Ice Cream',c:'#38bdf8',l:'BI',cat:'other'},
+  {id:'badicecream2',n:'Bad Ice 2',c:'#0ea5e9',l:'B2',cat:'other'},
+  {id:'idlebreakout',n:'Idle Breakout',c:'#f59e0b',l:'IB',cat:'other'},
+  {id:'houseofhazards',n:'House Hazards',c:'#94a3b8',l:'HH',cat:'other'},
+  {id:'circloO',n:'CircloO',c:'#818cf8',l:'CO',cat:'other'},
+  {id:'circloO2',n:'CircloO 2',c:'#6366f1',l:'C2',cat:'other'},
+  {id:'cl3pandas',n:'3 Pandas',c:'#f59e0b',l:'3P',cat:'other'},
+  {id:'cl60secondsburgerrun',n:'Burger Run',c:'#f97316',l:'BRG',cat:'other'},
+  {id:'cl8ballclassic',n:'8 Ball Classic',c:'#22c55e',l:'8C',cat:'other'},
+  {id:'cl10minutestildawn',n:'10 Minutes',c:'#a855f7',l:'10M',cat:'other'},
+  {id:'stack',n:'Stack',c:'#6366f1',l:'ST',cat:'other'},
+  {id:'blockysnakes',n:'Blocky Snakes',c:'#22c55e',l:'BS',cat:'other'},
+  {id:'bubbleshooter',n:'Bubble Shooter',c:'#0ea5e9',l:'BU',cat:'other'},
+  {id:'capybaraclicker',n:'Capybara',c:'#a16207',l:'CP',cat:'other'},
+  {id:'fancypantsadventure',n:'Fancy Pants',c:'#ec4899',l:'FP',cat:'other'},
+  {id:'thisistheonlylevel',n:'Only Level',c:'#a855f7',l:'OL',cat:'other'},
+  {id:'territorialio',n:'Territorial.io',c:'#8b5cf6',l:'TO',cat:'other'}
 ];
 
 const desk = document.getElementById('desktop');
 const menu = document.getElementById('menu');
+const searchInput = document.getElementById('search');
+let currentCat = 'all';
 
-juegos.forEach(j => {
-  const d = document.createElement('div');
-  d.className = 'sc';
-  d.onclick = () => abrir(j.id, j.n);
-  d.innerHTML = `<div class="ic" style="background:${j.c}">${j.l}</div><div class="lb">${j.n}</div>`;
-  desk.appendChild(d);
+function render() {
+  const q = searchInput.value.toLowerCase().trim();
+  desk.innerHTML = '';
+  menu.innerHTML = '';
 
-  const m = document.createElement('div');
-  m.className = 'mi';
-  m.onclick = () => abrir(j.id, j.n);
-  m.innerHTML = `<i style="background:${j.c}">${j.l}</i> ${j.n}`;
-  menu.appendChild(m);
+  juegos.forEach(j => {
+    const matchCat = currentCat === 'all' || j.cat === currentCat;
+    const matchSearch = !q || j.n.toLowerCase().includes(q) || j.l.toLowerCase().includes(q);
+    if (!matchCat || !matchSearch) return;
+
+    const d = document.createElement('div');
+    d.className = 'sc';
+    d.onclick = () => abrir(j.id, j.n);
+    d.innerHTML = `<div class="ic" style="background:${j.c}">${j.l}</div><div class="lb">${j.n}</div>`;
+    desk.appendChild(d);
+
+    const m = document.createElement('div');
+    m.className = 'mi';
+    m.onclick = () => abrir(j.id, j.n);
+    m.innerHTML = `<i style="background:${j.c}">${j.l}</i> ${j.n}`;
+    menu.appendChild(m);
+  });
+
+  menu.innerHTML += `
+    <div class="divider"></div>
+    <div class="mi" onclick="limpiezaTotal()">Limpieza (P)</div>
+    <div class="mi" onclick="location.reload()">Reiniciar</div>
+    <div class="mi" onclick="window.close()">Cerrar</div>
+  `;
+}
+
+render();
+
+document.querySelectorAll('.cat').forEach(c => {
+  c.onclick = () => {
+    document.querySelectorAll('.cat').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    currentCat = c.dataset.cat;
+    render();
+  };
 });
 
-menu.innerHTML += `
-  <div class="divider"></div>
-  <div class="mi" onclick="limpiezaTotal()">Limpieza (P)</div>
-  <div class="mi" onclick="location.reload()">Reiniciar</div>
-  <div class="mi" onclick="window.close()">Cerrar</div>
-`;
+searchInput.oninput = render;
 
 document.getElementById('startBtn').onclick = e => {
   e.stopPropagation();
@@ -164,8 +212,10 @@ document.body.onclick = () => menu.style.display = 'none';
 
 document.addEventListener('keydown', e => {
   if (e.key === 'p' || e.key === 'P') {
-    e.preventDefault();
-    limpiezaTotal();
+    if (document.activeElement !== searchInput) {
+      e.preventDefault();
+      limpiezaTotal();
+    }
   }
 });
 
