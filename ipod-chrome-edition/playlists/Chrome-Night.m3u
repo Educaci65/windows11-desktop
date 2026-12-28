@@ -1,0 +1,10 @@
+#EXTM3U
+# Playlist: Chrome Night
+# Estética oscura / metal / late 2000s
+
+#EXTINF:180,Track A
+/Music/Generos/Electronic/Track A.mp3
+#EXTINF:220,Track B
+/Music/Generos/Rock/Track B.mp3
+#EXTINF:200,Track C
+/Music/Artistas/Band/Album/Track C.mp3

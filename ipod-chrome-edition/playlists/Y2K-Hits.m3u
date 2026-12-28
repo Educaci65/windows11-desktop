@@ -1,0 +1,11 @@
+#EXTM3U
+# Playlist: Y2K Hits - Chrome Edition
+# Compatible with iPod Classic / most players
+# Reemplaza las rutas con tus archivos reales
+
+#EXTINF:210,Artist - Song Title 1
+/Music/Artistas/Artist Name/Album/01 - Song Title 1.mp3
+#EXTINF:195,Artist - Song Title 2
+/Music/Artistas/Artist Name/Album/02 - Song Title 2.mp3
+#EXTINF:240,Another Artist - Classic Track
+/Music/Artistas/Another Artist/Greatest Hits/03 - Classic Track.mp3

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c0c0c0"/>
+      <stop offset="20%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#a8a8a8"/>
+      <stop offset="60%" stop-color="#e0e0e0"/>
+      <stop offset="80%" stop-color="#909090"/>
+      <stop offset="100%" stop-color="#d0d0d0"/>
+    </linearGradient>
+    <linearGradient id="rainbow" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#ff0080"/>
+      <stop offset="20%" stop-color="#ff8c00"/>
+      <stop offset="40%" stop-color="#ffee00"/>
+      <stop offset="60%" stop-color="#00ff88"/>
+      <stop offset="80%" stop-color="#00aaff"/>
+      <stop offset="100%" stop-color="#cc00ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="#050505"/>
+  <rect x="30" y="30" width="540" height="540" rx="16" fill="url(#silver)"/>
+  <rect x="50" y="50" width="500" height="500" rx="10" fill="#0d0d0d"/>
+  <rect x="50" y="50" width="500" height="500" rx="10" fill="url(#rainbow)" opacity="0.25"/>
+  <circle cx="300" cy="260" r="90" fill="none" stroke="url(#silver)" stroke-width="8"/>
+  <circle cx="300" cy="260" r="60" fill="none" stroke="#fff" stroke-width="2" opacity="0.6"/>
+  <text x="300" y="420" text-anchor="middle" font-family="Impact, sans-serif" font-size="36" fill="#e0e0e0" letter-spacing="3">HOLOGRAPHIC</text>
+  <text x="300" y="460" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#888">SILVER · CHROME</text>
+</svg>

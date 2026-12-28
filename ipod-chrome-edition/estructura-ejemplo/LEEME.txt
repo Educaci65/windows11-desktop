@@ -1,0 +1,25 @@
+Estructura de ejemplo – iPod CHROME EDITION
+
+Copia esta organización a la raíz de tu iPod (o dentro de /Music):
+
+Music/
+├── Artistas/
+│   ├── Nombre del Artista/
+│   │   └── Nombre del Álbum/
+│   │       ├── 01 - Cancion.mp3
+│   │       ├── 02 - Cancion.mp3
+│   │       └── cover.jpg          ← carátula del álbum
+│   └── Otro Artista/
+│       └── ...
+├── Albumes/
+│   └── (opcional – accesos directos o copias)
+└── Generos/
+    ├── Electronic/
+    ├── Rock/
+    ├── Pop/
+    └── Y2K/
+
+Consejo: la forma más limpia es Artista → Álbum → pistas + cover.jpg
+
+Las plantillas SVG de la carpeta caratulas/ puedes convertirlas a JPG/PNG
+e incrustarlas en los archivos MP3 para que aparezcan en el iPod.
